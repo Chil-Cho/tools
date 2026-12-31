@@ -18,7 +18,9 @@ main{max-width:1080px;margin:auto;padding:0 16px 120px}
 <style>
 header{background:var(--main);color:#fff}header div{max-width:1080px;margin:auto;padding:22px 16px}
 h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15}header p{margin:8px 0 0}header a{display:inline-block;padding:6px 0;margin:-10px 0 2px;color:#fff;font-size:15px}
-#inapp{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft)}#inapp button{min-height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--main);border-radius:8px;background:var(--bg)}
+#inapp{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft)}#inapp strong{display:block;font-size:19px;line-height:1.4}#inapp p,#nosave p{margin:6px 0 0}
+.go{display:grid;gap:8px;margin-top:12px}.go button{min-height:50px;padding:0 14px;border:2px solid var(--main);border-radius:10px;background:var(--bg);font-weight:700}.go button.open{background:var(--main);color:#fff;font-size:18px}
+[hidden]{display:none!important}
 </style>
 <header><div><a href="../">도구 모음</a><h1>사진 여러 장 PDF로</h1><p>사진은 서버로 보내지 않고 이 기기 안에서만 처리합니다.</p></div></header>
 <main>
@@ -37,7 +39,7 @@ body.has #pick{padding:12px}body.has #pick small{display:none}
 .act{display:grid;grid-template-columns:repeat(4,1fr)}.act button{height:44px;border:0;border-top:1px solid var(--line);background:none;font-size:14px;padding:0}
 .act button+button{border-left:1px solid var(--line)}.act button:disabled{opacity:.3}
 </style>
-<div id="inapp" hidden>네이버나 카카오톡 같은 앱 안에서 열면 PDF가 저장되지 않을 수 있습니다. 크롬이나 삼성 인터넷에서 이 주소를 열어 주세요.<br><button id="copy">주소 복사</button></div>
+<div id="inapp" hidden><strong>지금 화면에서는 PDF가 저장되지 않습니다</strong><p>네이버나 카카오톡 같은 앱 안에서 열렸습니다. 사진을 고르기 전에 크롬이나 삼성 인터넷으로 옮겨 주세요.</p><div class="go"><button class="open">크롬에서 열기</button><button class="copy">주소 복사</button></div></div>
 <label id="pick"><input type="file" id="files" accept="image/*" multiple><span id="pickText">사진 고르기</span><small>한 번에 여러 장을 고를 수 있습니다</small></label>
 <div id="msg" role="status"></div>
 <section id="work" hidden>
@@ -60,7 +62,7 @@ body.has #pick{padding:12px}body.has #pick small{display:none}
 <label>용량 제한<select id="cap"><option value="0">없음</option><option value="20">20MB 이하</option><option value="10">10MB 이하</option><option value="5">5MB 이하</option><option value="1">1MB 이하</option></select></label>
 </div>
 <button id="make">PDF 만들기</button>
-<div id="done" hidden role="status"><strong id="result"></strong><p id="detail"></p><button id="save">PDF 저장</button><button id="share" hidden>다른 앱으로 보내기</button></div>
+<div id="done" hidden role="status"><strong id="result"></strong><p id="detail"></p><div id="nosave" hidden><p>앱 안에서는 저장이 막혀 있습니다. 크롬으로 옮기면 저장할 수 있고, 사진은 다시 골라야 합니다.</p><div class="go"><button class="open">크롬에서 열기</button><button class="copy">주소 복사</button></div></div><button id="save">PDF 저장</button><button id="share" hidden>다른 앱으로 보내기</button></div>
 </section>
 </main>
 <script>
@@ -157,9 +159,12 @@ const out=()=>new File([pdf],fname(),{type:'application/pdf'});
 $('save').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=fname();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 $('share').onclick=async()=>{try{await navigator.share({files:[out()]})}catch(e){if(e.name!='AbortError')say('이 브라우저에서는 바로 보낼 수 없습니다. 저장한 뒤 보내 주세요.')}};
-// 앱 안의 브라우저는 파일 저장을 막는 경우가 있어 미리 알림
-$('inapp').hidden=!/NAVER\(|KAKAOTALK|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent='복사했습니다'}catch(e){$('copy').textContent=location.href}};
+// 앱 안의 브라우저는 만든 파일을 저장하지 못하므로 저장 버튼 대신 크롬으로 옮기는 버튼을 보여 줌
+const ua=navigator.userAgent,inapp=/NAVER\(|KAKAOTALK|FBAN|FBAV|Instagram|; wv\)/i.test(ua),here=location.origin+location.pathname;
+$('inapp').hidden=$('nosave').hidden=!inapp;$('save').hidden=inapp;
+for(const b of document.querySelectorAll('.open')){b.hidden=!/Android/i.test(ua);
+  b.onclick=()=>{location.href=/KAKAOTALK/i.test(ua)?'kakaotalk://web/openExternal?url='+encodeURIComponent(here):'intent://'+here.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
+for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{try{await navigator.clipboard.writeText(here);b.textContent='복사했습니다. 크롬 주소창에 붙여 넣으세요'}catch(e){b.textContent=here}};
 }
 </script>
 </body></html>
