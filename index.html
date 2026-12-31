@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>바로 쓰는 도구 모음</title>
+<meta name="description" content="설치와 회원가입 없이 휴대폰과 PC 브라우저에서 바로 쓰는 작은 도구 모음입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300784f'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8z' fill='%23fff'/%3E%3Cpath d='M17 17h7v7h-7z' fill='%239fd8c0'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#0b0f0d;--sub:#4c5a53;--line:#cfd8d3;--main:#00784f;--soft:#e3f4ec;--go:#00784f}
+@media(prefers-color-scheme:dark){:root{--bg:#04140d;--ink:#eef7f2;--sub:#a9beb3;--line:#26443a;--soft:#0d2c20;--go:#6fd3a9}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;word-break:keep-all}
+header{background:var(--main);color:#fff}
+header div,main,footer{max-width:1080px;margin:auto;padding:0 16px}
+header div{padding-block:clamp(28px,6vw,56px)}
+h1{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15}header p{margin:10px 0 0;font-size:17px}
+ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
+.tool svg{display:block;width:100%;height:190px;background:var(--soft)}
+.tool div{padding:18px 20px 22px}
+.tool:hover h2,.tool:focus-visible h2{text-decoration:underline}.tool:focus-visible{outline:3px solid #00a86b;outline-offset:2px}
+h2{margin:0;font-size:24px;line-height:1.3}.tool p{margin:8px 0 0;color:var(--sub)}.tool b{display:block;margin-top:14px;color:var(--go)}
+footer{padding-block:28px 48px;color:var(--sub);font-size:15px}
+@media(min-width:640px){.tool{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}.tool svg{height:100%;min-height:220px}.tool div{padding:24px 28px}}
+</style></head><body>
+<header><div><h1>바로 쓰는 도구 모음</h1><p>설치와 회원가입 없이 휴대폰과 PC 브라우저에서 바로 씁니다.</p></div></header>
+<main><ul>
+<li><a class="tool" href="photo-pdf/">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<g transform="rotate(-9 78 104)"><rect x="34" y="66" width="88" height="70" rx="6" fill="#fff" stroke="#00784f" stroke-width="3"/><path d="M40 130l24-30 16 18 12-12 24 24z" fill="#9fd8c0"/><circle cx="101" cy="84" r="7" fill="#f2b84b"/></g>
+<g transform="rotate(6 102 112)"><rect x="60" y="80" width="88" height="70" rx="6" fill="#fff" stroke="#00784f" stroke-width="3"/><path d="M66 144l22-34 18 22 12-14 24 26z" fill="#4fb38d"/><circle cx="126" cy="97" r="7" fill="#f2b84b"/></g>
+<path d="M166 104h30m-11-11 11 11-11 11" fill="none" stroke="#00784f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214 44h48l24 24v92h-72z" fill="#fff" stroke="#00784f" stroke-width="3" stroke-linejoin="round"/><path d="M262 44v24h24z" fill="#9fd8c0" stroke="#00784f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="214" y="96" width="72" height="30" fill="#00784f"/><text x="250" y="117" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#fff">PDF</text>
+</svg>
+<div><h2>사진 여러 장 PDF로</h2><p>사진을 여러 장 골라 순서를 맞추고 PDF 한 개로 만듭니다. 용량도 줄일 수 있습니다. 사진은 서버로 보내지 않고 기기 안에서만 처리합니다.</p><b>도구 열기</b></div>
+</a></li>
+</ul></main>
+<footer>새 도구를 만들면 여기에 추가합니다.</footer>
+</body></html>
